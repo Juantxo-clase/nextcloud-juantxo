@@ -1,0 +1,19 @@
+[Unit]
+Description=Collabora Online (CODE) local para Nextcloud
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+Environment=HOME=/var/www
+ExecStart=/var/www/nextcloud/apps/richdocumentscode/collabora/Collabora_Online.AppImage \
+  --o:ssl.enable=false --o:ssl.termination=true --o:ssl.ssl_verification=false \
+  --o:net.listen=loopback --o:net.proto=IPv4 \
+  --o:server_name=nextcloud-juantxo.local:8443 \
+  --o:storage.wopi.alias_groups[@mode]=groups \
+  --o:storage.wopi.alias_groups.group[0].host=https://nextcloud-juantxo.local:8443 \
+  --o:storage.wopi.alias_groups.group[0].host[@allow]=true
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
