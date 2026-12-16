@@ -1,0 +1,6 @@
+*.sql
+*.sql.gz
+*.key
+*.tar
+*.tar.gz
+config.php
